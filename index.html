@@ -5,13 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d8f2ff">
 <title>ボランティア診断</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 
 <body>
-<!-- スタート画面・質問画面共通の背景イラストレイヤー -->
-<div id="quiz-bg" class="quiz-bg" aria-hidden="true"></div>
-
 <main class="app">
 
 <!-- =========================================================
@@ -28,33 +25,41 @@
 </header>
 
 <!-- =========================================================
-     【画面① スタート画面（背景透過レイアウト）】
+     【画面① スタート画面（独立した枠付きイラスト）】
      ========================================================= -->
-<section id="start-screen" class="panel start-panel">
-  <div class="start-hero-card">
-    <h2>あなたに合うボランティアを見つけてみよう！</h2>
-    <p>
-      日常の中で、あなたがどんなふうに人を助けることが多いかをもとに診断するよ。
-      正解・不正解はないので、いつもの自分に近いものを選んでね。
-    </p>
+<section id="start-screen" class="panel">
+  <h2>あなたに合うボランティアを見つけてみよう！</h2>
+
+  <!-- 表紙のイラスト枠（images/Home.png） -->
+  <div class="illustration-frame start-illustration-frame">
+    <div class="image-placeholder" id="start-image-placeholder">
+      <span class="emoji">🤝🌷</span>
+      <small>あなたらしい助け方を見つけよう</small>
+    </div>
+    <img id="start-image"
+         src="images/Home.png"
+         alt="ボランティア診断のメインイラスト"
+         onload="document.getElementById('start-image-placeholder').style.display='none'"
+         onerror="this.style.display='none'">
   </div>
 
-  <!-- 中央の背景イラスト（images/home.png）を見せるための透明な余白 -->
-  <div class="bg-spacer" aria-hidden="true"></div>
+  <p>
+    日常の中で、あなたがどんなふうに人を助けることが多いかをもとに診断するよ。
+    正解・不正解はないので、いつもの自分に近いものを選んでね。
+  </p>
 
-  <div class="start-bottom-card">
-    <p class="hint">
-      全12問＋やってみたいボランティアについての質問1問です。
-      最後の質問は診断の点数には入りません。
-    </p>
-    <div class="nav-row" style="justify-content:flex-end;margin-top:10px">
-      <button class="btn btn-primary" id="start-btn">診断をはじめる →</button>
-    </div>
+  <p class="hint">
+    全12問＋やってみたいボランティアについての質問1問です。
+    最後の質問は診断の点数には入りません。
+  </p>
+
+  <div class="nav-row" style="justify-content:flex-end">
+    <button class="btn btn-primary" id="start-btn">診断をはじめる →</button>
   </div>
 </section>
 
 <!-- =========================================================
-     【画面② 質問画面（Q1〜Q12）】
+     【画面② 質問画面（Q1〜Q12：質問文と選択肢の間に枠付きイラスト）】
      ========================================================= -->
 <section id="quiz-screen" class="panel quiz-panel hidden">
   <div class="question-heading">
@@ -62,7 +67,10 @@
     <h2 id="question-text"></h2>
   </div>
 
-  <div class="bg-spacer" aria-hidden="true"></div>
+  <!-- 質問ごとの独立したイラスト枠 -->
+  <div class="illustration-frame quiz-illustration-frame">
+    <img id="quiz-illustration-img" src="" alt="質問イラスト">
+  </div>
 
   <div class="choices" id="choices"></div>
 </section>
@@ -97,7 +105,7 @@
 </section>
 
 <!-- =========================================================
-     【画面④ 診断結果画面】
+     【画面④ 診断結果画面】※そのまま維持
      ========================================================= -->
 <section id="result-screen" class="panel hidden">
   <div class="eyebrow">
@@ -105,7 +113,6 @@
     <span>あなたの気質タイプ</span>
   </div>
 
-  <!-- 上部：左にタイプ名と説明文、右にキャラクター画像 -->
   <div class="result-top">
     <div class="result-info">
       <h2 class="result-title" id="result-title"></h2>
@@ -113,7 +120,6 @@
       <p class="result-desc" id="result-description"></p>
     </div>
 
-    <!-- 画像サイズがどんな大きさでもレイアウトが崩れない固定枠 -->
     <div class="result-character-wrap">
       <div class="result-character" id="result-character">
         <img id="result-character-img" src="" alt="タイプイラスト" class="hidden">
@@ -122,18 +128,15 @@
     </div>
   </div>
 
-  <!-- 向いている人の特徴タグ一覧 -->
   <h3 class="section-title">あるとよい能力・向いている人の特徴</h3>
   <ul class="feature-list" id="feature-list"></ul>
 
-  <!-- タイプ別スコア（8角形レーダーチャート） -->
   <h3 class="section-title">タイプ別スコア</h3>
   <div class="radar-box">
     <canvas id="radar-chart" width="440" height="400" style="width:100%;max-width:380px;height:auto;display:block;margin:0 auto"></canvas>
     <p class="small" style="text-align:center;margin-bottom:0">点数が高いほど、その活動に関係する傾向が強めです。</p>
   </div>
 
-  <!-- 8タイプそれぞれの点数と横棒グラフ -->
   <h3 class="section-title">結果のポイント配分</h3>
   <p class="small">
     Q1〜Q12の回答ごとに、対応するカテゴリーへ点数を加算しています。
@@ -141,7 +144,6 @@
   </p>
   <div class="score-list" id="score-list"></div>
 
-  <!-- Q13で選んだ「やりたいこと」と診断結果の比較カード -->
   <h3 class="section-title">あなたの「やりたい」とおすすめ</h3>
   <div class="compare">
     <div class="compare-card">
@@ -154,7 +156,6 @@
     </div>
   </div>
 
-  <!-- 外部リンク集 -->
   <h3 class="section-title">ボランティアを探してみよう</h3>
   <div class="url-box">
     <p>地域のボランティア情報を探すことができます。</p>
@@ -179,6 +180,6 @@
 
 </main>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>

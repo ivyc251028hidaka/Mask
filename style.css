@@ -9,7 +9,7 @@
   --muted: #6c7b93;
   --line: #c5eaff;
   --paper: #fff;
-  --type-color: #459bd0; /* 診断結果のタイプ別カラー（app.jsが自動で上書き） */
+  --type-color: #459bd0;
 }
 
 * {
@@ -54,34 +54,7 @@ button:disabled {
 }
 
 /* =========================================================
-   【2. 背景同化イラストレイヤー（スタート画面＆質問画面用）】
-   ========================================================= */
-.quiz-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-color: #fffdf8;
-  background-position: center 32%;
-  background-repeat: no-repeat;
-  background-size: cover;
-  transition: background-image 0.35s ease;
-  pointer-events: none;
-}
-
-.quiz-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg,
-      rgba(217, 243, 255, 0.85) 0%,
-      rgba(255, 253, 248, 0.28) 18%,
-      rgba(255, 255, 255, 0.02) 40%,
-      rgba(255, 253, 248, 0.52) 64%,
-      rgba(255, 253, 248, 0.90) 100%);
-}
-
-/* =========================================================
-   【3. ヘッダー＆進捗ドットバー】
+   【2. ヘッダー＆進捗ドットバー】
    ========================================================= */
 .brand {
   position: relative;
@@ -91,13 +64,6 @@ button:disabled {
   border-radius: 0 0 48% 8% / 0 0 12px 12px;
   min-height: 98px;
   text-align: center;
-}
-
-/* 背景透過画面（スタート画面＆質問画面）のときはヘッダーを半透明すりガラス風にする */
-.quiz-bg-mode .brand {
-  background: linear-gradient(180deg, rgba(216, 242, 255, 0.84), rgba(201, 236, 255, 0.68));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .brand-mark {
@@ -194,57 +160,13 @@ button:disabled {
 }
 
 /* =========================================================
-   【4. パネル共通＆スタート画面（背景透過スタイル）】
+   【3. パネル共通】
    ========================================================= */
 .panel {
   padding: clamp(16px, 3.8vw, 28px);
-  background: rgba(255, 255, 255, .88);
+  background: rgba(255, 255, 255, .92);
   border-radius: 24px;
   box-shadow: 0 8px 22px rgba(85, 157, 199, .1);
-}
-
-/* スタート画面・質問画面は白い大枠を透明にして背景イラストを見せる */
-.start-panel,
-.quiz-panel {
-  background: transparent;
-  box-shadow: none;
-  padding-top: 4px;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - 150px);
-}
-
-/* スタート画面の上下半透明ガラスカード */
-.start-hero-card,
-.start-bottom-card {
-  padding: 16px 20px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px rgba(85, 145, 185, 0.1);
-}
-
-.start-hero-card h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.15rem, 3.6vw, 1.45rem);
-  color: #2c3b52;
-}
-
-.start-hero-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  color: #38465e;
-}
-
-.start-bottom-card {
-  margin-top: auto;
-}
-
-.start-bottom-card .hint {
-  margin: 0;
-  color: #50617a;
 }
 
 h2 {
@@ -268,19 +190,77 @@ h2 {
 }
 
 /* =========================================================
+   【4. 独立したイラスト枠（表紙・質問画面共通）】
+   ========================================================= */
+.illustration-frame {
+  width: min(100%, 480px);
+  margin: 12px auto 16px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 2.5px solid #bfe6fc;
+  box-shadow: 0 6px 18px rgba(85, 157, 199, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-illustration-frame {
+  aspect-ratio: 4 / 3;
+  max-height: 290px;
+}
+
+.quiz-illustration-frame {
+  aspect-ratio: 16 / 10;
+  max-height: 260px;
+  margin: 14px auto 16px;
+}
+
+.illustration-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8495a8;
+  text-align: center;
+  padding: 12px;
+  background: linear-gradient(145deg, #fff8f7, #f3f1ff, #f0fbf4);
+}
+
+.image-placeholder .emoji {
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+
+.image-placeholder small {
+  margin-top: 6px;
+  font-size: .8rem;
+}
+
+/* =========================================================
    【5. 質問画面（質問枠・4つの選択ボタン・特大サイズ）】
    ========================================================= */
 .question-heading {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.80);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(85, 145, 185, 0.08);
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: #f5fbff;
+  border: 1.5px solid #d5effe;
 }
 
 .question-number {
@@ -302,12 +282,6 @@ h2 {
   font-size: 1.35rem;
   color: #2c3b52;
   font-weight: 800;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-.bg-spacer {
-  flex: 1;
-  min-height: 110px;
 }
 
 .choices {
@@ -326,24 +300,22 @@ h2 {
   gap: 15px;
   text-align: left;
   color: #2c3b52;
-  background: rgba(255, 255, 255, 0.80);
-  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  background: #ffffff;
+  border: 2.5px solid #cdebfb;
   border-radius: 999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 5px 16px rgba(70, 125, 165, 0.12);
+  box-shadow: 0 4px 12px rgba(70, 125, 165, 0.08);
   transition: .18s;
 }
 
 .choice:hover {
   border-color: #efb2c8;
-  background: rgba(255, 255, 255, 0.92);
+  background: #fff9fc;
   transform: translateY(-1px);
 }
 
 .choice.selected {
   border-color: #f6a5c7;
-  background: rgba(255, 236, 244, 0.92);
+  background: #ffedf5;
 }
 
 .choice-num {
@@ -369,15 +341,14 @@ h2 {
   font-weight: 800;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .heart {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 2px solid rgba(210, 224, 236, 0.9);
-  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #dce8f2;
+  background: #ffffff;
   display: grid;
   place-items: center;
   justify-self: end;
@@ -407,7 +378,7 @@ h2 {
 }
 
 /* =========================================================
-   【6. 共通ボタン・Q13・結果画面のレイアウト】
+   【6. 共通ボタン・Q13のレイアウト】
    ========================================================= */
 .nav-row {
   display: flex;
@@ -484,7 +455,7 @@ textarea {
 }
 
 /* =========================================================
-   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：枠なしの縦長画像）】
+   【7. 結果画面】※そのまま維持
    ========================================================= */
 .result-top {
   display: grid;
@@ -498,7 +469,6 @@ textarea {
   box-shadow: 0 8px 24px rgba(70, 120, 160, 0.06);
 }
 
-/* タイトル（「にぎわい探検家」等）を大きくし、タイプ別の色を適用 */
 .result-title {
   color: var(--type-color);
   font-size: clamp(1.95rem, 6vw, 2.65rem);
@@ -508,7 +478,6 @@ textarea {
   letter-spacing: 0.02em;
 }
 
-/* サブタイトル（正式なカテゴリー名） */
 .result-sub {
   display: inline-block;
   padding: 4px 12px;
@@ -527,7 +496,6 @@ textarea {
   color: #38465e;
 }
 
-/* 右側の画像エリア：枠線や背景色を消してキャラクターだけを綺麗に配置 */
 .result-character-wrap {
   width: 100%;
   display: flex;
@@ -549,7 +517,6 @@ textarea {
   overflow: hidden;
 }
 
-/* 画像がどんな縦横比・ピクセル数であっても、240×330の枠内に綺麗に収める */
 .result-character img {
   width: 100%;
   height: 100%;
@@ -688,7 +655,7 @@ textarea {
   .brand {
     min-height: auto;
     padding: 4px 40px 5px;
-    margin: 0 -7px 3px;
+    margin: 0 -7px 4px;
     border-radius: 0 0 40% 10% / 0 0 8px 8px;
     flex-shrink: 0;
   }
@@ -742,33 +709,47 @@ textarea {
   #interest-screen {
     flex: 1;
     min-height: 0;
-    min-height: auto;
     display: flex;
     flex-direction: column;
-    padding: 4px 4px 2px;
+    padding: 10px 10px 8px;
     margin-bottom: 0;
+    border-radius: 20px;
   }
 
-  /* スマホ時のスタート画面ガラスカード */
-  .start-hero-card,
-  .start-bottom-card {
-    padding: 10px 12px;
+  #start-screen h2,
+  #interest-screen h2 {
+    font-size: 0.95rem;
+    margin: 0 0 6px;
+  }
+
+  #start-screen p {
+    font-size: 0.78rem;
+    line-height: 1.42;
+    margin: 3px 0;
+  }
+
+  /* スマホ時のイラスト枠：画面の空きスペースに合わせて伸縮 */
+  .illustration-frame {
+    width: 100%;
+    padding: 6px;
+    border-width: 2px;
     border-radius: 16px;
   }
 
-  .start-hero-card h2 {
-    font-size: 1.02rem;
-    margin-bottom: 4px;
+  .start-illustration-frame {
+    flex: 1;
+    min-height: 90px;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 4px auto 8px;
   }
 
-  .start-hero-card p {
-    font-size: 0.80rem;
-    line-height: 1.45;
-  }
-
-  .start-bottom-card .hint {
-    font-size: 0.74rem;
-    line-height: 1.35;
+  .quiz-illustration-frame {
+    flex: 1;
+    min-height: 80px;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 6px auto 8px;
   }
 
   .question-heading {
@@ -788,11 +769,6 @@ textarea {
   .question-heading h2 {
     font-size: 1.00rem;
     line-height: 1.28;
-  }
-
-  .bg-spacer {
-    flex: 1;
-    min-height: 0px;
   }
 
   .choices {
@@ -829,15 +805,6 @@ textarea {
   .heart svg {
     width: 20px;
     height: 20px;
-  }
-
-  #interest-screen {
-    padding: 8px 10px 6px;
-  }
-
-  #interest-screen h2 {
-    font-size: 0.92rem;
-    margin: 0 0 4px;
   }
 
   .nav-row {
@@ -886,7 +853,7 @@ textarea {
     font-size: 0.8rem;
   }
 
-  /* スマホ時の結果画面上部：左に文・右に枠なし縦長画像を維持しつつサイズを最適化 */
+  /* スマホ時の結果画面（そのまま維持） */
   .result-top {
     grid-template-columns: minmax(0, 1fr) 136px;
     gap: 12px;
@@ -929,8 +896,7 @@ textarea {
   }
 
   .brand,
-  .result-actions,
-  .quiz-bg {
+  .result-actions {
     display: none;
   }
 

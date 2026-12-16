@@ -4,7 +4,7 @@
 const questions = [
   {
     text: "友達がたくさんの荷物を持って歩いています。あなたならどうする？",
-    illustration: "images/Q1.png",
+    illustration: "images/Q1S.png",
     label: "荷物を持っている友達",
     choices: [
       { text: "他の人にも声をかけて、一緒に運ぶ", type: "A", score: 1 },
@@ -15,7 +15,7 @@ const questions = [
   },
   {
     text: "友達が学校のことで悩んでいると話してきました。あなたならどうする？",
-    illustration: "images/Q2.png",
+    illustration: "images/Q2S.png",
     label: "悩みを話す友達",
     choices: [
       { text: "身近な環境を整えたり、気分転換できる方法を提案する", type: "E", score: 1 },
@@ -26,7 +26,7 @@ const questions = [
   },
   {
     text: "グループで作業をしていて、一人だけ作業が遅れています。あなたならどうする？",
-    illustration: "images/Q3.png",
+    illustration: "images/Q3S.png",
     label: "みんなで取り組む作業",
     choices: [
       { text: "「一緒にやろう」と声をかける", type: "A", score: 3 },
@@ -37,7 +37,7 @@ const questions = [
   },
   {
     text: "学校に転校生が来た。周りになじめるために、あなたならどうする？",
-    illustration: "images/Q4.png",
+    illustration: "images/Q4S.png",
     label: "転校してきた人",
     choices: [
       { text: "自分から話しかけて、みんなの輪に誘う", type: "A", score: 1 },
@@ -48,7 +48,7 @@ const questions = [
   },
   {
     text: "家族が忙しそうにしているとき、あなたはどうすることが多い？",
-    illustration: "images/Q5.png",
+    illustration: "images/Q5S.png",
     label: "忙しそうな家族",
     choices: [
       { text: "兄弟の面倒を進んで見る", type: "B", score: 1 },
@@ -59,7 +59,7 @@ const questions = [
   },
   {
     text: "友達が勉強で分からないところがあると言っています。あなたならどうする？",
-    illustration: "images/Q6.png",
+    illustration: "images/Q6S.png",
     label: "勉強で困っている友達",
     choices: [
       { text: "隣で一緒に問題を解いてみる", type: "C", score: 2 },
@@ -70,7 +70,7 @@ const questions = [
   },
   {
     text: "みんなで地域のイベントの準備をしています。作業がなかなか進みません。あなたならどうする？",
-    illustration: "images/Q7.png",
+    illustration: "images/Q7S.png",
     label: "地域イベントの準備",
     choices: [
       { text: "「みんなでやろう！」と声をかけて働き始める", type: "A", score: 2 },
@@ -81,7 +81,7 @@ const questions = [
   },
   {
     text: "電車やバスで、年配の人が立っています。席が空いたらどうする？",
-    illustration: "images/Q8.png",
+    illustration: "images/Q8S.png",
     label: "バスや電車の座席",
     choices: [
       { text: "「どうぞ」と声をかける", type: "F", score: 4 },
@@ -92,7 +92,7 @@ const questions = [
   },
   {
     text: "学校で友達がみんなの前で発表することになり、前日に「緊張する」と相談してきた。あなたならどうする？",
-    illustration: "images/Q9.png",
+    illustration: "images/Q9S.png",
     label: "発表を前に緊張する友達",
     choices: [
       { text: "「大丈夫！」と声をかけて元気づける", type: "A", score: 4 },
@@ -103,7 +103,7 @@ const questions = [
   },
   {
     text: "友達の誕生日会をみんなで準備することになりました。あなたは何をする？",
-    illustration: "images/Q10.png",
+    illustration: "images/Q10S.png",
     label: "誕生日会の準備",
     choices: [
       { text: "みんなに声をかけて、準備を進める", type: "A", score: 2 },
@@ -114,7 +114,7 @@ const questions = [
   },
   {
     text: "友達と街を歩いていて、道に迷っている人を見かけました。あなたならどうする？",
-    illustration: "images/Q11.png",
+    illustration: "images/Q11S.png",
     label: "道に迷っている人",
     choices: [
       { text: "道案内の看板や周辺の様子を確認し、分かりやすい道を探す", type: "E", score: 3 },
@@ -125,7 +125,7 @@ const questions = [
   },
   {
     text: "誰かのために何かをするとき、あなたはどんなことを大切にする？",
-    illustration: "images/Q12.png",
+    illustration: "images/Q12S.png",
     label: "誰かを思いやる気持ち",
     choices: [
       { text: "自然や環境を大切にし、みんなが気持ちよく過ごせる場所にすること", type: "E", score: 3 },
@@ -136,8 +136,8 @@ const questions = [
   }
 ];
 
-// ホーム画面（表紙）の背景画像パス
-const HOME_ILLUSTRATION = "images/Home.png";
+// ホーム画面（表紙）のイラストパス
+const HOME_ILLUSTRATION = "images/HomeS.png";
 
 // =========================================================
 // 【2. 診断タイプ（A〜Hの8種類）の定義】
@@ -150,7 +150,7 @@ const types = {
     name: "活気あふれる街頭・イベントタイプ",
     title: "にぎわい探検家",
     emoji: "🎪",
-    color: "#e8682c", // 元気なオレンジ
+    color: "#e8682c",
     image: "images/A.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
@@ -160,7 +160,7 @@ const types = {
     name: "笑顔を届ける子ども・交流タイプ",
     title: "えがおの応援団",
     emoji: "😊",
-    color: "#e65c94", // 明るいピンク
+    color: "#e65c94",
     image: "images/B.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
@@ -170,7 +170,7 @@ const types = {
     name: "じっくり支える学習支援タイプ",
     title: "まなびのサポーター",
     emoji: "📚",
-    color: "#3888d8", // 知的なブルー
+    color: "#3888d8",
     image: "images/C.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
@@ -180,7 +180,7 @@ const types = {
     name: "コツコツ形にする事務・クリエイティブタイプ",
     title: "アイデアのつくり手",
     emoji: "💻",
-    color: "#7e63d6", // クリエイティブなパープル
+    color: "#7e63d6",
     image: "images/D.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
@@ -190,7 +190,7 @@ const types = {
     name: "地球にやさしい環境・美化タイプ",
     title: "みどりの守り手",
     emoji: "🌱",
-    color: "#389e64", // ナチュラルなグリーン
+    color: "#389e64",
     image: "images/E.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
@@ -200,7 +200,7 @@ const types = {
     name: "文化を伝える地域・国際交流タイプ",
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
-    color: "#2297a8", // 爽やかなターコイズ
+    color: "#2297a8",
     image: "images/F.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
@@ -210,7 +210,7 @@ const types = {
     name: "災害・復興支援タイプ",
     title: "そなえのサポーター",
     emoji: "🧰",
-    color: "#d48817", // 頼もしいアンバー（山吹色）
+    color: "#d48817",
     image: "images/G.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
@@ -220,7 +220,7 @@ const types = {
     name: "医療・福祉タイプ",
     title: "こころのよりそい手",
     emoji: "🫶",
-    color: "#d95b72", // やさしいローズコーラル
+    color: "#d95b72",
     image: "images/H.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
@@ -323,16 +323,6 @@ function showScreen(id) {
 
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
-  const useBgIllustration = isStart || isQuiz;
-
-  // スタート画面と質問画面の両方で背景イラストレイヤーを有効にする
-  $("quiz-bg").classList.toggle("hidden", !useBgIllustration);
-  document.body.classList.toggle("quiz-bg-mode", useBgIllustration);
-
-  // スタート画面に戻った時は表紙の背景画像をセットする
-  if (isStart) {
-    updateBackgroundIllustration(HOME_ILLUSTRATION);
-  }
 
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
@@ -352,26 +342,30 @@ function renderProgressDots() {
 }
 
 // =========================================================
-// 【5. 背景イラストの切り替え処理（早押し対策＆先読み対応）】
+// 【5. 質問イラストの切り替え処理（早押し対策＆先読み対応）】
 // =========================================================
-let bgRequestId = 0;
+let imgRequestId = 0;
 
-function updateBackgroundIllustration(imagePath) {
-  const bg = $("quiz-bg");
-  const currentRequestId = ++bgRequestId;
+function updateQuestionIllustration(imagePath, altText) {
+  const imgEl = $("quiz-illustration-img");
+  const currentRequestId = ++imgRequestId;
 
-  bg.style.backgroundImage = "none";
+  // 前の質問の画像が残らないよう、切り替わった瞬間に一度透明にする
+  imgEl.style.opacity = "0";
+  imgEl.alt = altText || "質問イラスト";
 
   const testImg = new Image();
 
   testImg.onload = () => {
-    if (currentRequestId !== bgRequestId) return;
-    bg.style.backgroundImage = `url("${imagePath}")`;
+    if (currentRequestId !== imgRequestId) return;
+    imgEl.src = imagePath;
+    imgEl.style.opacity = "1";
   };
 
   testImg.onerror = () => {
-    if (currentRequestId !== bgRequestId) return;
-    bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
+    if (currentRequestId !== imgRequestId) return;
+    imgEl.removeAttribute("src");
+    imgEl.style.opacity = "0";
   };
 
   testImg.src = imagePath;
@@ -413,7 +407,8 @@ function renderQuestion() {
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  updateBackgroundIllustration(q.illustration);
+  // 枠内の質問イラストを更新
+  updateQuestionIllustration(q.illustration, q.label);
 
   const choicesWrap = $("choices");
   choicesWrap.innerHTML = "";
