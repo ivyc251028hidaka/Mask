@@ -1,11 +1,15 @@
+/* =========================================================
+   【1. 全体カラーテーマ設定】
+   ========================================================= */
 :root {
   --blue: #83c8ee;
   --pink: #f18eaf;
   --purple: #c9b5ed;
-  --ink: #4d5872;
-  --muted: #7e8ba1;
+  --ink: #38465e;
+  --muted: #6c7b93;
   --line: #c5eaff;
   --paper: #fff;
+  --type-color: #459bd0; /* 診断結果のタイプ別カラー（app.jsが自動で上書き） */
 }
 
 * {
@@ -24,7 +28,8 @@ body {
     linear-gradient(180deg, #d9f3ff 0, #d9f3ff 108px, #fffdf8 108px, #fffdf8 100%);
 }
 
-button, textarea {
+button,
+textarea {
   font: inherit;
 }
 
@@ -37,6 +42,8 @@ button:disabled {
 }
 
 .app {
+  position: relative;
+  z-index: 1;
   width: min(100% - 24px, 760px);
   margin: 0 auto;
   padding-bottom: 40px;
@@ -46,9 +53,36 @@ button:disabled {
   display: none !important;
 }
 
-/* =========================================
-   ヘッダー＆進捗ドットバー
-   ========================================= */
+/* =========================================================
+   【2. 背景同化イラストレイヤー（スタート画面＆質問画面用）】
+   ========================================================= */
+.quiz-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #fffdf8;
+  background-position: center 32%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: background-image 0.35s ease;
+  pointer-events: none;
+}
+
+.quiz-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(217, 243, 255, 0.85) 0%,
+      rgba(255, 253, 248, 0.28) 18%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(255, 253, 248, 0.52) 64%,
+      rgba(255, 253, 248, 0.90) 100%);
+}
+
+/* =========================================================
+   【3. ヘッダー＆進捗ドットバー】
+   ========================================================= */
 .brand {
   position: relative;
   margin: 0 -12px 18px;
@@ -59,6 +93,13 @@ button:disabled {
   text-align: center;
 }
 
+/* 背景透過画面（スタート画面＆質問画面）のときはヘッダーを半透明すりガラス風にする */
+.quiz-bg-mode .brand {
+  background: linear-gradient(180deg, rgba(216, 242, 255, 0.84), rgba(201, 236, 255, 0.68));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .brand-mark {
   position: absolute;
   left: 14px;
@@ -67,7 +108,7 @@ button:disabled {
   height: 42px;
   display: grid;
   place-items: center;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
   border: 0;
   border-radius: 50%;
   box-shadow: 0 3px 8px rgba(82, 157, 197, .14);
@@ -152,20 +193,58 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* =========================================
-   パネル共通
-   ========================================= */
+/* =========================================================
+   【4. パネル共通＆スタート画面（背景透過スタイル）】
+   ========================================================= */
 .panel {
   padding: clamp(16px, 3.8vw, 28px);
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .88);
   border-radius: 24px;
   box-shadow: 0 8px 22px rgba(85, 157, 199, .1);
 }
 
+/* スタート画面・質問画面は白い大枠を透明にして背景イラストを見せる */
+.start-panel,
 .quiz-panel {
   background: transparent;
   box-shadow: none;
-  padding-top: 8px;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 150px);
+}
+
+/* スタート画面の上下半透明ガラスカード */
+.start-hero-card,
+.start-bottom-card {
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(85, 145, 185, 0.1);
+}
+
+.start-hero-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.15rem, 3.6vw, 1.45rem);
+  color: #2c3b52;
+}
+
+.start-hero-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #38465e;
+}
+
+.start-bottom-card {
+  margin-top: auto;
+}
+
+.start-bottom-card .hint {
+  margin: 0;
+  color: #50617a;
 }
 
 h2 {
@@ -174,7 +253,8 @@ h2 {
   margin: 0 0 14px;
 }
 
-.hint, .small {
+.hint,
+.small {
   color: var(--muted);
   font-size: .84rem;
 }
@@ -187,166 +267,93 @@ h2 {
   font-size: .86rem;
 }
 
-/* =========================================
-   スタート画面の画像スペース
-   ========================================= */
-.image-frame {
-  width: min(100%, 420px);
-  margin: 12px auto 16px;
-  padding: 5px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f2a5c2, #c9b5f4, #a9ddc4);
-}
-
-.image-area {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  min-height: 150px;
-  max-height: 300px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #fff8f7, #f3f1ff, #f0fbf4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.image-area img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  position: relative;
-  z-index: 1;
-}
-
-.image-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #8495a8;
-  text-align: center;
-  padding: 12px;
-}
-
-.image-placeholder .emoji {
-  font-size: 3.2rem;
-  line-height: 1.2;
-}
-
-.image-placeholder small {
-  margin-top: 6px;
-  font-size: .8rem;
-}
-
-/* =========================================
-   質問画面（Qバッジ・イラスト・番号付き選択肢）
-   ========================================= */
+/* =========================================================
+   【5. 質問画面（質問枠・4つの選択ボタン・特大サイズ）】
+   ========================================================= */
 .question-heading {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 10px;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(85, 145, 185, 0.08);
 }
 
 .question-number {
-  flex: 0 0 68px;
-  width: 68px;
-  height: 56px;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 54px;
   display: grid;
   place-items: center;
   border-radius: 45% 50% 42% 50%;
   background: #65b8e9;
   color: #fff;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: .02em;
 }
 
 .question-heading h2 {
   margin: 0;
-  color: #3e4c63;
+  font-size: 1.35rem;
+  color: #2c3b52;
   font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.illustration-frame {
-  width: min(100%, 480px);
-  margin: 6px auto 14px;
+.bg-spacer {
+  flex: 1;
+  min-height: 110px;
 }
 
-.illustration-inner {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.45 / 1;
-  min-height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
-}
-
-.question-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.scene-label {
-  font-size: .85rem;
-  color: #7d8ea2;
-  background: rgba(255, 255, 255, .75);
-  padding: 6px 14px;
-  border-radius: 999px;
-}
-
-/* 選択肢 */
 .choices {
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 
 .choice {
   width: 100%;
-  min-height: 58px;
-  padding: 10px 14px;
+  margin: 0 auto;
+  min-height: 78px;
+  padding: 14px 18px;
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) 40px;
+  grid-template-columns: 46px minmax(0, 1fr) 48px;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
   text-align: left;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.94);
-  border: 2.5px solid #bfe6fc;
+  color: #2c3b52;
+  background: rgba(255, 255, 255, 0.80);
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
   border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 5px 16px rgba(70, 125, 165, 0.12);
   transition: .18s;
 }
 
 .choice:hover {
   border-color: #efb2c8;
+  background: rgba(255, 255, 255, 0.92);
   transform: translateY(-1px);
 }
 
 .choice.selected {
   border-color: #f6a5c7;
-  background: #ffeef5;
+  background: rgba(255, 236, 244, 0.92);
 }
 
 .choice-num {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: #88ccf2;
+  background: #7bc4ee;
   color: #fff;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.25rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -358,32 +365,33 @@ h2 {
 }
 
 .choice-text {
-  font-size: .98rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.4;
   overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .heart {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1.5px solid #dce6ee;
-  background: #fff;
+  border: 2px solid rgba(210, 224, 236, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   display: grid;
   place-items: center;
   justify-self: end;
 }
 
 .heart svg {
-  width: 23px;
-  height: 23px;
+  width: 28px;
+  height: 28px;
 }
 
 .heart path {
   fill: transparent;
-  stroke: #b7bdc5;
-  stroke-width: 2.1;
+  stroke: #a5aeb8;
+  stroke-width: 2.2;
   stroke-linejoin: round;
   transition: fill .18s, stroke .18s;
 }
@@ -398,9 +406,9 @@ h2 {
   stroke: #f65391;
 }
 
-/* =========================================
-   ボタン・Q13・結果画面
-   ========================================= */
+/* =========================================================
+   【6. 共通ボタン・Q13・結果画面のレイアウト】
+   ========================================================= */
 .nav-row {
   display: flex;
   justify-content: space-between;
@@ -475,31 +483,86 @@ textarea {
   resize: vertical;
 }
 
-.result-title {
-  color: #459bd0;
-  font-size: clamp(1.55rem, 5vw, 2.1rem);
-  margin: 0;
-}
-
-.result-sub {
-  color: var(--muted);
-  margin: 2px 0 14px;
-}
-
+/* =========================================================
+   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：枠なしの縦長画像）】
+   ========================================================= */
 .result-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(210px, .95fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) 250px;
+  gap: 22px;
   align-items: center;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbff 60%, #fff7fb 100%);
+  border: 1px solid #e6f2fa;
+  box-shadow: 0 8px 24px rgba(70, 120, 160, 0.06);
+}
+
+/* タイトル（「にぎわい探検家」等）を大きくし、タイプ別の色を適用 */
+.result-title {
+  color: var(--type-color);
+  font-size: clamp(1.95rem, 6vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+
+/* サブタイトル（正式なカテゴリー名） */
+.result-sub {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--type-color) 14%, white);
+  color: var(--type-color);
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin: 0 0 12px;
+}
+
+.result-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #38465e;
+}
+
+/* 右側の画像エリア：枠線や背景色を消してキャラクターだけを綺麗に配置 */
+.result-character-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .result-character {
-  min-height: 170px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #e5f7ff, #fff1f7, #f7f8dc);
+  width: 240px;
+  height: 330px;
+  flex-shrink: 0;
+  padding: 4px;
+  position: relative;
   display: grid;
   place-items: center;
-  font-size: 5rem;
+  font-size: 5.5rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* 画像がどんな縦横比・ピクセル数であっても、240×330の枠内に綺麗に収める */
+.result-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(40, 60, 90, 0.14));
+}
+
+.radar-box {
+  padding: 16px;
+  border-radius: 20px;
+  background: #f9fcff;
+  border: 1px solid #e3f2fc;
 }
 
 .section-title {
@@ -516,9 +579,11 @@ textarea {
 }
 
 .feature-list li {
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: #eff8ff;
+  background: color-mix(in srgb, var(--type-color) 12%, white);
+  color: #2c3b52;
+  font-weight: 700;
   font-size: .9rem;
 }
 
@@ -597,63 +662,79 @@ textarea {
   margin-top: 22px;
 }
 
-/* =========================================
-   スマホ向け：1画面（スクロール無し）最適化
-   ========================================= */
+/* =========================================================
+   【8. スマホ画面専用（横幅600px以下）】
+   ========================================================= */
 @media (max-width: 600px) {
+
   body:has(#start-screen:not(.hidden)),
   body:has(#quiz-screen:not(.hidden)),
   body:has(#interest-screen:not(.hidden)) {
-    height: 100dvh;
+    height: 100svh;
+    min-height: 100svh;
+    max-height: 100svh;
     overflow: hidden;
   }
 
   .app {
-    height: 100%;
+    height: 100svh;
     display: flex;
     flex-direction: column;
     width: calc(100% - 14px);
-    padding-bottom: env(safe-area-inset-bottom, 6px);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
   }
 
   .brand {
     min-height: auto;
-    padding: 9px 46px 11px;
-    margin: 0 -7px 6px;
+    padding: 4px 40px 5px;
+    margin: 0 -7px 3px;
+    border-radius: 0 0 40% 10% / 0 0 8px 8px;
     flex-shrink: 0;
   }
 
   .brand-mark {
-    width: 36px;
-    height: 36px;
-    top: 10px;
-    left: 12px;
-    font-size: 24px;
+    width: 28px;
+    height: 28px;
+    top: 5px;
+    left: 10px;
+    font-size: 19px;
   }
 
   .brand::after {
-    font-size: 1.55rem;
-    top: 10px;
-    right: 12px;
+    font-size: 1.2rem;
+    top: 5px;
+    right: 10px;
   }
 
   .brand h1 {
-    font-size: 1.25rem;
+    font-size: 0.96rem;
+    line-height: 1.2;
   }
 
   .brand p {
-    font-size: 0.74rem;
+    font-size: 0.66rem;
+    margin-top: 1px;
+  }
+
+  .header-progress {
     margin-top: 2px;
+    gap: 5px;
   }
 
   .progress-dots {
-    gap: 5px;
-    padding: 4px 9px;
+    gap: 4px;
+    padding: 2px 7px;
   }
 
   .progress-dots .dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
+  }
+
+  .step-count {
+    font-size: 0.72rem;
+    line-height: 1;
   }
 
   #start-screen,
@@ -661,77 +742,88 @@ textarea {
   #interest-screen {
     flex: 1;
     min-height: 0;
+    min-height: auto;
     display: flex;
     flex-direction: column;
-    padding: 6px 10px 10px;
+    padding: 4px 4px 2px;
+    margin-bottom: 0;
+  }
+
+  /* スマホ時のスタート画面ガラスカード */
+  .start-hero-card,
+  .start-bottom-card {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .start-hero-card h2 {
+    font-size: 1.02rem;
     margin-bottom: 4px;
   }
 
-  /* 質問見出し */
+  .start-hero-card p {
+    font-size: 0.80rem;
+    line-height: 1.45;
+  }
+
+  .start-bottom-card .hint {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
   .question-heading {
-    gap: 10px;
-    margin-bottom: 4px;
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 15px;
     flex-shrink: 0;
   }
 
   .question-number {
-    flex: 0 0 56px;
-    width: 56px;
-    height: 46px;
-    font-size: 1.3rem;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 34px;
+    font-size: 1rem;
   }
 
   .question-heading h2 {
-    font-size: 1rem;
-    line-height: 1.38;
+    font-size: 1.00rem;
+    line-height: 1.28;
   }
 
-  /* イラストエリアを画面の空きスペースに合わせて自動調整 */
-  .illustration-frame {
+  .bg-spacer {
     flex: 1;
-    min-height: 90px;
-    width: 100%;
-    margin: 2px auto 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 0px;
   }
 
-  .illustration-inner {
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* 選択肢4つ */
   .choices {
-    gap: 8px;
+    gap: 7px;
     flex-shrink: 0;
     margin-top: auto;
   }
 
   .choice {
-    min-height: 50px;
-    padding: 7px 10px 7px 11px;
-    grid-template-columns: 30px minmax(0, 1fr) 34px;
-    gap: 9px;
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 12px;
+    border-width: 2px;
+    grid-template-columns: 34px minmax(0, 1fr) 36px;
+    gap: 10px;
   }
 
   .choice-num {
-    width: 28px;
-    height: 28px;
-    font-size: 0.88rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.02rem;
   }
 
   .choice-text {
-    font-size: 0.88rem;
-    line-height: 1.3;
+    font-size: 1.08rem;
+    line-height: 1.25;
   }
 
   .heart {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   .heart svg {
@@ -739,78 +831,106 @@ textarea {
     height: 20px;
   }
 
-  /* スタート画面・Q13 */
-  #start-screen h2,
+  #interest-screen {
+    padding: 8px 10px 6px;
+  }
+
   #interest-screen h2 {
-    font-size: 1rem;
-    margin: 0 0 6px;
-  }
-
-  .image-frame {
-    flex: 1;
-    min-height: 100px;
-    margin: 4px auto 8px;
-    display: flex;
-  }
-
-  .image-area {
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
-  #start-screen p {
-    font-size: 0.82rem;
-    margin: 4px 0;
+    font-size: 0.92rem;
+    margin: 0 0 4px;
   }
 
   .nav-row {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 6px;
     flex-shrink: 0;
   }
 
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
   .note {
-    font-size: 0.74rem;
-    padding: 7px 10px;
-    margin-bottom: 6px;
+    font-size: 0.7rem;
+    padding: 5px 8px;
+    margin-bottom: 4px;
+    line-height: 1.3;
   }
 
   .interest-grid {
-    gap: 6px;
+    gap: 5px;
   }
 
   .interest-option {
-    padding: 7px 8px;
-    font-size: 0.78rem;
+    padding: 5px 7px;
+    font-size: 0.73rem;
+    line-height: 1.22;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .interest-option span {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  #interest-screen label {
+    margin: 5px 0 2px !important;
+    font-size: 0.75rem;
   }
 
   textarea {
-    min-height: 46px;
-    padding: 8px;
-    font-size: 0.84rem;
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 0.8rem;
   }
 
-  .result-top,
+  /* スマホ時の結果画面上部：左に文・右に枠なし縦長画像を維持しつつサイズを最適化 */
+  .result-top {
+    grid-template-columns: minmax(0, 1fr) 136px;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .result-title {
+    font-size: 1.55rem;
+  }
+
+  .result-sub {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+
+  .result-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .result-character {
+    width: 136px;
+    height: 195px;
+    padding: 2px;
+    font-size: 3.6rem;
+  }
+
   .compare {
     grid-template-columns: 1fr;
   }
 }
 
+/* =========================================================
+   【9. 印刷ボタンを押したときの印刷専用レイアウト】
+   ========================================================= */
 @media print {
   body {
     background: white;
   }
 
-  .brand, .result-actions {
+  .brand,
+  .result-actions,
+  .quiz-bg {
     display: none;
   }
 
@@ -818,4 +938,19 @@ textarea {
     box-shadow: none;
     border: 0;
   }
+}
+
+/* =========================================================
+   【10. 選択肢を1.5秒後にふわっと表示させるアニメーション】
+   ========================================================= */
+.choices {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.choices.choices-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
 }

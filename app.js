@@ -1,8 +1,6 @@
-// ========================================
-// ボランティア診断
-// Q1〜Q12の画像をimagesフォルダから読み込む
-// ========================================
-
+// =========================================================
+// 【1. 質問データ（Q1〜Q12）】
+// =========================================================
 const questions = [
   {
     text: "友達がたくさんの荷物を持って歩いています。あなたならどうする？",
@@ -138,15 +136,22 @@ const questions = [
   }
 ];
 
-// ========================================
-// 診断タイプ
-// ========================================
+// ホーム画面（表紙）の背景画像パス
+const HOME_ILLUSTRATION = "images/Home.png";
 
+// =========================================================
+// 【2. 診断タイプ（A〜Hの8種類）の定義】
+// ---------------------------------------------------------
+// ・color: タイプごとのテーマカラー（文字色や枠線の色に反映される）
+// ・image: 結果画面の右側に表示されるキャラクター画像
+// =========================================================
 const types = {
   A: {
     name: "活気あふれる街頭・イベントタイプ",
     title: "にぎわい探検家",
     emoji: "🎪",
+    color: "#e8682c", // 元気なオレンジ
+    image: "images/A.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
     volunteer: "募金活動、地域のお祭り、スポーツイベントの運営"
@@ -155,6 +160,8 @@ const types = {
     name: "笑顔を届ける子ども・交流タイプ",
     title: "えがおの応援団",
     emoji: "😊",
+    color: "#e65c94", // 明るいピンク
+    image: "images/B.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
     volunteer: "子どもの遊び相手、交流会、地域のイベント補助"
@@ -163,6 +170,8 @@ const types = {
     name: "じっくり支える学習支援タイプ",
     title: "まなびのサポーター",
     emoji: "📚",
+    color: "#3888d8", // 知的なブルー
+    image: "images/C.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
     volunteer: "学習支援、子どもの勉強サポート、教材づくり"
@@ -171,6 +180,8 @@ const types = {
     name: "コツコツ形にする事務・クリエイティブタイプ",
     title: "アイデアのつくり手",
     emoji: "💻",
+    color: "#7e63d6", // クリエイティブなパープル
+    image: "images/D.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
     volunteer: "チラシ・資料づくり、広報、事務作業、動画制作"
@@ -179,6 +190,8 @@ const types = {
     name: "地球にやさしい環境・美化タイプ",
     title: "みどりの守り手",
     emoji: "🌱",
+    color: "#389e64", // ナチュラルなグリーン
+    image: "images/E.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
     volunteer: "公園や街の清掃、花壇の手入れ、自然保護活動"
@@ -187,6 +200,8 @@ const types = {
     name: "文化を伝える地域・国際交流タイプ",
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
+    color: "#2297a8", // 爽やかなターコイズ
+    image: "images/F.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
     volunteer: "地域案内、文化交流、国際交流イベントの補助"
@@ -195,6 +210,8 @@ const types = {
     name: "災害・復興支援タイプ",
     title: "そなえのサポーター",
     emoji: "🧰",
+    color: "#d48817", // 頼もしいアンバー（山吹色）
+    image: "images/G.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
     volunteer: "防災イベント、支援物資の整理、復興支援活動"
@@ -203,6 +220,8 @@ const types = {
     name: "医療・福祉タイプ",
     title: "こころのよりそい手",
     emoji: "🫶",
+    color: "#d95b72", // やさしいローズコーラル
+    image: "images/H.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
     volunteer: "福祉施設の交流補助、高齢者との交流、支援団体の活動補助"
@@ -220,10 +239,9 @@ const shortTypeNames = {
   H: "医療"
 };
 
-// ========================================
-// Q13：やってみたいボランティア
-// ========================================
-
+// =========================================================
+// 【3. Q13（やってみたいボランティア）の選択肢と外部リンク集】
+// =========================================================
 const interestOptions = [
   { type: "A", emoji: "🎪", text: "イベント運営・会場づくり" },
   { type: "B", emoji: "😊", text: "子どもと遊ぶ・人と交流する" },
@@ -285,14 +303,16 @@ const typeLinks = {
   ]
 };
 
-// ========================================
-// 画面の状態
-// ========================================
-
+// =========================================================
+// 【4. 画面の状態管理＆画面切り替え処理】
+// =========================================================
 let currentIndex = 0;
 const answers = Array(questions.length).fill(null);
 let selectedInterest = null;
 let autoNextTimer = null;
+let showChoicesTimer = null;
+
+const CHOICES_DELAY_MS = 1500;
 
 const $ = id => document.getElementById(id);
 
@@ -303,6 +323,16 @@ function showScreen(id) {
 
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
+  const useBgIllustration = isStart || isQuiz;
+
+  // スタート画面と質問画面の両方で背景イラストレイヤーを有効にする
+  $("quiz-bg").classList.toggle("hidden", !useBgIllustration);
+  document.body.classList.toggle("quiz-bg-mode", useBgIllustration);
+
+  // スタート画面に戻った時は表紙の背景画像をセットする
+  if (isStart) {
+    updateBackgroundIllustration(HOME_ILLUSTRATION);
+  }
 
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
@@ -321,42 +351,73 @@ function renderProgressDots() {
   }
 }
 
-// ========================================
-// 質問画面の表示
-// ========================================
+// =========================================================
+// 【5. 背景イラストの切り替え処理（早押し対策＆先読み対応）】
+// =========================================================
+let bgRequestId = 0;
 
+function updateBackgroundIllustration(imagePath) {
+  const bg = $("quiz-bg");
+  const currentRequestId = ++bgRequestId;
+
+  bg.style.backgroundImage = "none";
+
+  const testImg = new Image();
+
+  testImg.onload = () => {
+    if (currentRequestId !== bgRequestId) return;
+    bg.style.backgroundImage = `url("${imagePath}")`;
+  };
+
+  testImg.onerror = () => {
+    if (currentRequestId !== bgRequestId) return;
+    bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
+  };
+
+  testImg.src = imagePath;
+}
+
+function preloadIllustrations() {
+  const homeImg = new Image();
+  homeImg.src = HOME_ILLUSTRATION;
+
+  questions.forEach(q => {
+    if (!q.illustration) return;
+    const img = new Image();
+    img.src = q.illustration;
+  });
+  Object.values(types).forEach(t => {
+    if (!t.image) return;
+    const img = new Image();
+    img.src = t.image;
+  });
+}
+
+// =========================================================
+// 【6. 質問画面（Q1〜Q12）の描画とタップ時の自動遷移】
+// =========================================================
 function renderQuestion() {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
+  }
+  if (showChoicesTimer) {
+    clearTimeout(showChoicesTimer);
+    showChoicesTimer = null;
   }
 
   const q = questions[currentIndex];
 
   $("step-label").textContent = `${currentIndex + 1}/${questions.length}`;
   renderProgressDots();
-
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  // 画像を表示する
-  const inner = $("illustration-inner");
-  inner.innerHTML = "";
+  updateBackgroundIllustration(q.illustration);
 
-  const img = document.createElement("img");
-  img.src = q.illustration;
-  img.alt = q.label;
-  img.className = "question-image";
-
-  img.onerror = () => {
-    inner.innerHTML =
-      `<div class="scene-label">画像が見つかりません：${q.illustration}</div>`;
-  };
-
-  inner.appendChild(img);
-
-  // 回答ボタンを作る（1〜4の番号＋ハート付き）
-  $("choices").innerHTML = "";
+  const choicesWrap = $("choices");
+  choicesWrap.innerHTML = "";
+  choicesWrap.classList.add("choices-hidden");
 
   q.choices.forEach((choice, index) => {
     const b = document.createElement("button");
@@ -381,13 +442,11 @@ function renderQuestion() {
     b.addEventListener("click", () => {
       answers[currentIndex] = index;
 
-      // タップした選択肢をピンク表示に切り替え
       document.querySelectorAll("#choices .choice").forEach((el, idx) => {
         el.classList.toggle("selected", idx === index);
         el.setAttribute("aria-pressed", idx === index ? "true" : "false");
       });
 
-      // 0.36秒後に自動で次の質問へ遷移
       if (autoNextTimer) clearTimeout(autoNextTimer);
       autoNextTimer = setTimeout(() => {
         if (currentIndex < questions.length - 1) {
@@ -400,28 +459,25 @@ function renderQuestion() {
       }, 360);
     });
 
-    $("choices").appendChild(b);
+    choicesWrap.appendChild(b);
   });
+
+  showChoicesTimer = setTimeout(() => {
+    choicesWrap.classList.remove("choices-hidden");
+  }, CHOICES_DELAY_MS);
 }
 
-// ========================================
-// Q13の表示
-// ========================================
-
+// =========================================================
+// 【7. Q13（やってみたいボランティア）画面の描画】
+// =========================================================
 function renderInterests() {
   $("interest-grid").innerHTML = "";
 
   interestOptions.forEach(o => {
     const b = document.createElement("button");
     b.type = "button";
-
-    b.className =
-      "interest-option" + (selectedInterest === o.type ? " selected" : "");
-
-    b.setAttribute(
-      "aria-pressed",
-      selectedInterest === o.type ? "true" : "false"
-    );
+    b.className = "interest-option" + (selectedInterest === o.type ? " selected" : "");
+    b.setAttribute("aria-pressed", selectedInterest === o.type ? "true" : "false");
 
     const s = document.createElement("span");
     s.textContent = o.emoji;
@@ -440,11 +496,9 @@ function renderInterests() {
   });
 }
 
-// ========================================
-// 点数計算
-// 選んだ選択肢に設定された score の点数を加算
-// ========================================
-
+// =========================================================
+// 【8. 点数計算＆1位タイプの判定】
+// =========================================================
 function calculateScores() {
   const scores = {
     A: 0, B: 0, C: 0, D: 0,
@@ -453,7 +507,6 @@ function calculateScores() {
 
   answers.forEach((answer, i) => {
     if (answer === null) return;
-
     const choice = questions[i].choices[answer];
     scores[choice.type] += Number(choice.score) || 0;
   });
@@ -466,10 +519,9 @@ function getWinningType(scores) {
     .sort((a, b) => scores[b] - scores[a])[0];
 }
 
-// ========================================
-// レーダーチャート
-// ========================================
-
+// =========================================================
+// 【9. 8角形レーダーチャートの描画（Canvas）】
+// =========================================================
 function drawRadar(scores) {
   const c = $("radar-chart");
   const ctx = c.getContext("2d");
@@ -497,24 +549,19 @@ function drawRadar(scores) {
     y: cy + Math.sin(-Math.PI / 2 + i * 2 * Math.PI / 8) * r
   });
 
-  // 目盛り
   for (let ring = 1; ring <= 4; ring++) {
     ctx.beginPath();
-
     keys.forEach((_, i) => {
       const p = point(i, radius * ring / 4);
       i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
     });
-
     ctx.closePath();
     ctx.strokeStyle = "#eadfe8";
     ctx.stroke();
   }
 
-  // 軸とタイプ名
   keys.forEach((key, i) => {
     const p = point(i, radius);
-
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.lineTo(p.x, p.y);
@@ -522,7 +569,6 @@ function drawRadar(scores) {
     ctx.stroke();
 
     const lp = point(i, radius + 26);
-
     ctx.fillStyle = "#5d5360";
     ctx.font = "12px Yu Gothic, sans-serif";
     ctx.textAlign = "center";
@@ -530,14 +576,11 @@ function drawRadar(scores) {
     ctx.fillText(shortTypeNames[key], lp.x, lp.y);
   });
 
-  // スコアの形
   ctx.beginPath();
-
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
     i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
   });
-
   ctx.closePath();
   ctx.fillStyle = "rgba(241,142,175,.3)";
   ctx.strokeStyle = "#dd789d";
@@ -547,7 +590,6 @@ function drawRadar(scores) {
 
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
-
     ctx.beginPath();
     ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
     ctx.fillStyle = "#dd789d";
@@ -555,22 +597,40 @@ function drawRadar(scores) {
   });
 }
 
-// ========================================
-// 診断結果の表示
-// ========================================
-
+// =========================================================
+// 【10. 診断結果画面の組み立て】
+// =========================================================
 function renderResult() {
   const scores = calculateScores();
   const winner = getWinningType(scores);
   const type = types[winner];
 
+  // タイプごとのテーマカラーをCSS変数 --type-color にセット
+  document.documentElement.style.setProperty("--type-color", type.color || "#459bd0");
+
   $("result-title").textContent = type.title;
   $("result-type-name").textContent = type.name;
   $("result-description").textContent = type.description;
-  $("result-character").textContent = type.emoji;
+
+  const charImg = $("result-character-img");
+  const charEmoji = $("result-character-emoji");
+  charEmoji.textContent = type.emoji;
+  charEmoji.classList.remove("hidden");
+  charImg.classList.add("hidden");
+
+  if (type.image) {
+    charImg.onload = () => {
+      charImg.classList.remove("hidden");
+      charEmoji.classList.add("hidden");
+    };
+    charImg.onerror = () => {
+      charImg.classList.add("hidden");
+      charEmoji.classList.remove("hidden");
+    };
+    charImg.src = type.image;
+  }
 
   $("feature-list").innerHTML = "";
-
   type.features.forEach(x => {
     const li = document.createElement("li");
     li.textContent = x;
@@ -578,13 +638,10 @@ function renderResult() {
   });
 
   $("score-list").innerHTML = "";
-
   const max = Math.max(1, ...Object.values(scores));
-
   Object.entries(scores).forEach(([key, score]) => {
     const row = document.createElement("div");
     row.className = "score-row";
-
     row.innerHTML = `
       <strong>${shortTypeNames[key]}</strong>
       <div class="score-track">
@@ -592,14 +649,10 @@ function renderResult() {
       </div>
       <span>${score}点</span>
     `;
-
     $("score-list").appendChild(row);
   });
 
-  const selected = interestOptions.find(
-    x => x.type === selectedInterest
-  );
-
+  const selected = interestOptions.find(x => x.type === selectedInterest);
   const note = $("interest-note").value.trim();
 
   $("interest-result").textContent = selected
@@ -613,7 +666,6 @@ function renderResult() {
     `「${type.name}」に関連する活動紹介ページだよ。${type.volunteer}などに興味があれば、リンク先で内容を確認してみてね。`;
 
   $("type-links").innerHTML = "";
-
   (typeLinks[winner] || []).forEach(item => {
     const box = document.createElement("div");
     box.className = "url-box";
@@ -640,10 +692,9 @@ function renderResult() {
   showScreen("result-screen");
 }
 
-// ========================================
-// ボタンの動作
-// ========================================
-
+// =========================================================
+// 【11. 各種ボタンのクリック動作登録】
+// =========================================================
 $("start-btn").addEventListener("click", () => {
   currentIndex = 0;
   renderQuestion();
@@ -654,6 +705,10 @@ $("header-back-btn").addEventListener("click", () => {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
+  }
+  if (showChoicesTimer) {
+    clearTimeout(showChoicesTimer);
+    showChoicesTimer = null;
   }
 
   if (!$("quiz-screen").classList.contains("hidden")) {
@@ -698,5 +753,5 @@ window.addEventListener("resize", () => {
   }
 });
 
-// 初期表示
+preloadIllustrations();
 showScreen("start-screen");
