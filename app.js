@@ -136,7 +136,7 @@ const questions = [
   }
 ];
 
-// ホーム画面（表紙）のイラストパス
+// ホーム画面（表紙）の背景画像パス
 const HOME_ILLUSTRATION = "images/Home.png";
 
 // =========================================================
@@ -150,7 +150,7 @@ const types = {
     name: "活気あふれる街頭・イベントタイプ",
     title: "にぎわい探検家",
     emoji: "🎪",
-    color: "#e8682c",
+    color: "#e8682c", // 元気なオレンジ
     image: "images/A.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
@@ -160,7 +160,7 @@ const types = {
     name: "笑顔を届ける子ども・交流タイプ",
     title: "えがおの応援団",
     emoji: "😊",
-    color: "#e65c94",
+    color: "#e65c94", // 明るいピンク
     image: "images/B.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
@@ -170,7 +170,7 @@ const types = {
     name: "じっくり支える学習支援タイプ",
     title: "まなびのサポーター",
     emoji: "📚",
-    color: "#3888d8",
+    color: "#3888d8", // 知的なブルー
     image: "images/C.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
@@ -180,7 +180,7 @@ const types = {
     name: "コツコツ形にする事務・クリエイティブタイプ",
     title: "アイデアのつくり手",
     emoji: "💻",
-    color: "#7e63d6",
+    color: "#7e63d6", // クリエイティブなパープル
     image: "images/D.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
@@ -190,7 +190,7 @@ const types = {
     name: "地球にやさしい環境・美化タイプ",
     title: "みどりの守り手",
     emoji: "🌱",
-    color: "#389e64",
+    color: "#389e64", // ナチュラルなグリーン
     image: "images/E.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
@@ -200,7 +200,7 @@ const types = {
     name: "文化を伝える地域・国際交流タイプ",
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
-    color: "#2297a8",
+    color: "#2297a8", // 爽やかなターコイズ
     image: "images/F.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
@@ -210,7 +210,7 @@ const types = {
     name: "災害・復興支援タイプ",
     title: "そなえのサポーター",
     emoji: "🧰",
-    color: "#d48817",
+    color: "#d48817", // 頼もしいアンバー（山吹色）
     image: "images/G.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
@@ -220,7 +220,7 @@ const types = {
     name: "医療・福祉タイプ",
     title: "こころのよりそい手",
     emoji: "🫶",
-    color: "#d95b72",
+    color: "#d95b72", // やさしいローズコーラル
     image: "images/H.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
@@ -320,6 +320,16 @@ function showScreen(id) {
 
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
+  const useBgIllustration = isStart || isQuiz;
+
+  // スタート画面と質問画面の両方で背景イラストレイヤーを有効にする
+  $("quiz-bg").classList.toggle("hidden", !useBgIllustration);
+  document.body.classList.toggle("quiz-bg-mode", useBgIllustration);
+
+  // スタート画面に戻った時は表紙の背景画像をセットする
+  if (isStart) {
+    updateBackgroundIllustration(HOME_ILLUSTRATION);
+  }
 
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
@@ -339,30 +349,26 @@ function renderProgressDots() {
 }
 
 // =========================================================
-// 【5. 質問イラストの切り替え処理（早押し対策＆先読み対応）】
+// 【5. 背景イラストの切り替え処理（早押し対策＆先読み対応）】
 // =========================================================
-let imgRequestId = 0;
+let bgRequestId = 0;
 
-function updateQuestionIllustration(imagePath, altText) {
-  const imgEl = $("quiz-illustration-img");
-  const currentRequestId = ++imgRequestId;
+function updateBackgroundIllustration(imagePath) {
+  const bg = $("quiz-bg");
+  const currentRequestId = ++bgRequestId;
 
-  // 前の質問の画像が残らないよう、切り替わった瞬間に一度透明にする
-  imgEl.style.opacity = "0";
-  imgEl.alt = altText || "質問イラスト";
+  bg.style.backgroundImage = "none";
 
   const testImg = new Image();
 
   testImg.onload = () => {
-    if (currentRequestId !== imgRequestId) return;
-    imgEl.src = imagePath;
-    imgEl.style.opacity = "1";
+    if (currentRequestId !== bgRequestId) return;
+    bg.style.backgroundImage = `url("${imagePath}")`;
   };
 
   testImg.onerror = () => {
-    if (currentRequestId !== imgRequestId) return;
-    imgEl.removeAttribute("src");
-    imgEl.style.opacity = "0";
+    if (currentRequestId !== bgRequestId) return;
+    bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
   };
 
   testImg.src = imagePath;
@@ -400,9 +406,9 @@ function renderQuestion() {
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  // 枠内の質問イラストを更新
-  updateQuestionIllustration(q.illustration, q.label);
+  updateBackgroundIllustration(q.illustration);
 
+  // 4つの選択肢ボタンを生成（ディレイなしで即座に表示）
   const choicesWrap = $("choices");
   choicesWrap.innerHTML = "";
   choicesWrap.classList.remove("choices-hidden");
